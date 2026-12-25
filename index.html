@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#090d1c;
+color:white;
+}
+header{
+padding:22px;
+text-align:center;
+background:#111832;
+border-bottom:1px solid #28345d;
+}
+.logo{font-size:30px;font-weight:bold;color:#8b83ff}
+header p{color:#aab2d0;font-size:13px}
+main{max-width:650px;margin:auto;padding:20px}
+#chat{
+height:55vh;overflow-y:auto;
+padding:15px;
+background:#111832;
+border-radius:15px;
+}
+.message{
+padding:12px 15px;
+margin:10px 0;
+border-radius:12px;
+max-width:90%;
+line-height:1.5;
+white-space:pre-wrap;
+}
+.user{background:#5549bd;margin-left:auto}
+.bot{background:#202b4c}
+form{display:flex;gap:8px;margin-top:15px}
+input{
+flex:1;min-width:0;padding:15px;
+border:1px solid #46517d;
+border-radius:12px;background:#17213d;
+color:white;font-size:15px;
+}
+button{
+border:0;border-radius:12px;
+padding:12px 18px;
+background:#7568ef;color:white;
+font-weight:bold;
+}
+footer{text-align:center;color:#7885a9;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NEXORA AI</div>
+<p>Your intelligent AI assistant</p>
+</header>
+<main>
+<div id="chat">
+<div class="message bot">
+Hello! Welcome to NEXORA AI.
+
+I'm your AI assistant. What would you like to explore today?
+</div>
+</div>
+<form id="form">
+<input id="input" placeholder="Ask NEXORA anything..." autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</main>
+<footer>Created by Manveer Singh</footer>
+<script>
+const form=document.getElementById("form");
+const input=document.getElementById("input");
+const chat=document.getElementById("chat");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const question=input.value.trim();
+if(!question)return;
+
+addMessage(question,"user");
+input.value="";
+
+setTimeout(()=>{
+addMessage(
+"Thanks for your question! NEXORA AI's chat interface is working. Its live AI connection still needs to be configured.",
+"bot"
+);
+},500);
+});
+
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
+
